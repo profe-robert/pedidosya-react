@@ -1,0 +1,270 @@
+:root {
+  --py-red: #fa0050;
+  --py-red-dark: #c90040;
+  --py-yellow: #ffd100;
+  --bg-gray: #f7f7f7;
+  --text-dark: #222222;
+  --text-muted: #666666;
+  --ok-green: #00a650;
+  --err-red: #d90429;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
+}
+
+/* Navbar estilo PedidosYa */
+.navbar {
+  background-color: var(--py-red);
+  color: white;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-badge {
+  background: var(--py-yellow);
+  color: var(--py-red);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+}
+
+.panel {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.panel-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tarjetas de Pedido */
+.order-card {
+  border: 2px solid #eeeeee;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.order-card:hover {
+  border-color: #ffb3cb;
+}
+
+.order-card.selected {
+  border-color: var(--py-red);
+  background-color: #fff5f8;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.order-id {
+  font-weight: 800;
+  color: var(--py-red);
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #eee;
+}
+
+.status-pill.corrupt {
+  background: #ffe3e8;
+  color: var(--err-red);
+  border: 1px solid var(--err-red);
+}
+
+.status-pill.valid {
+  background: #e3f9ed;
+  color: var(--ok-green);
+}
+
+/* Stepper visual de progreso */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20%;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.step.active .step-circle {
+  background: var(--py-red);
+  color: white;
+}
+
+.step.corrupt .step-circle {
+  background: var(--err-red);
+  color: white;
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Botones de simulación */
+.actions-box {
+  background: #fafafa;
+  border: 1px dashed #ccc;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn-chaos {
+  background: var(--py-red);
+  color: white;
+  width: 100%;
+  font-size: 0.95rem;
+  padding: 12px;
+}
+
+.btn-chaos:hover {
+  background: var(--py-red-dark);
+}
+
+.btn-step {
+  background: white;
+  border: 1px solid #ddd;
+  color: var(--text-dark);
+  font-size: 0.8rem;
+}
+
+.btn-step:hover {
+  background: #f0f0f0;
+}
+
+.btn-reset {
+  background: #333;
+  color: white;
+  font-size: 0.8rem;
+}
+
+/* Alerta visual de corrupción */
+.alert-corrupt {
+  background: #fff0f3;
+  border-left: 5px solid var(--err-red);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  color: #800018;
+  font-size: 0.9rem;
+}
+
+/* Tabla / Log gráfico de llegada de eventos */
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.log-table th {
+  text-align: left;
+  padding: 8px;
+  background: #f2f2f2;
+  border-bottom: 2px solid #ddd;
+}
+
+.log-table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.row-error {
+  background-color: #ffe5ec;
+  color: #a40026;
+  font-weight: 700;
+}
+
+.row-ok {
+  background-color: #f4fcf7;
+}
